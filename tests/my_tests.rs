@@ -15,3 +15,42 @@ fn example_a_row_for_x() {
 }
 
 // Your tests go below. Give each one a name that says what it checks.
+
+#[test]
+fn test_down_left_diagonal() {
+    let board = Board::from_rows(&[
+        "..X..",
+        ".X...",
+        "X....",
+        ".....",
+        ".....",
+    ]);
+
+    assert_eq!(board.score(), 1);
+}
+
+#[test]
+fn test_overlapping_runs_of_four() {
+    let board = Board::from_rows(&[
+        "XXXX.",
+        ".....",
+        ".....",
+        ".....",
+        ".....",
+    ]);
+
+    assert_eq!(board.score(), 2);
+}
+
+#[test]
+fn test_multiple_directions() {
+    let board = Board::from_rows(&[
+        "XXX..",
+        "X....",
+        "X....",
+        ".....",
+        ".....",
+    ]);
+
+    assert_eq!(board.score(), 2);
+}
