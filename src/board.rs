@@ -151,9 +151,18 @@ impl Board {
     /// Take back the last move. Panics if there is nothing to undo.
     pub fn undo(&mut self) {
         // Checkpoint 1. Everything `apply_move` did, backwards. The last move is at the
-        // end of `self.history`. Panic if there isn't one, with the message "nothing to undo".
-        todo!("Checkpoint 1: undo")
-    }
+            // end of `self.history`. Panic if there isn't one, with the message "nothing to undo".
+        let position = self.history.pop();
+        if position.is_none() {
+            panic!("nothing to undo");
+        }
+        let (row, col) = position.unwrap();
+        self.cells[row][col] = Cell::Empty;
+        self.to_move = match self.to_move {
+            Player::X => Player::O,
+            Player::O => Player::X,
+        };
+    }   
 
     /// Runs of three X's minus runs of three O's, over every row, column and diagonal.
     /// Four in a row counts as two runs.
