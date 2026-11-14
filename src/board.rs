@@ -176,7 +176,6 @@ impl Board {
         // directions, and skip any direction where the third cell would be off the board.
         // Row and column indexes are `usize`, so be careful with the down-left direction:
         // subtracting from a `usize` that is already 0 panics.
-        pub fn score(&self) -> i32 {
         let mut score = 0;
         let n = self.size() as isize;
 
@@ -226,7 +225,13 @@ impl Board {
     pub fn is_over(&self) -> bool {
         // Checkpoint 1. Two ways for a game to end: there are no moves left, on any board,
         // or someone has three in a row, on a 3x3 board only.
-        todo!("Checkpoint 1: is_over")
+        if self.moves().is_empty() {
+            return true;
+        }
+        if self.size() == 3 && self.score() != 0 {
+            return true;
+        }
+        false
     }
 
     /// Who is ahead: `Some(X)` if the score is positive, `Some(O)` if negative, `None` if
