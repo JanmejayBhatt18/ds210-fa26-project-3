@@ -115,7 +115,15 @@ impl Board {
     pub fn moves(&self) -> Vec<Position> {
         // Checkpoint 1. Walk every cell, top to bottom and left to right, and collect
         // the positions of the empty ones. `self.size()` is the number of rows and columns.
-        todo!("Checkpoint 1: moves")
+        let mut positions = Vec::new();
+        for row in 0..self.size() {
+            for col in 0..self.size() {
+                if self.cells[row][col] == Cell::Empty {
+                    positions.push((row, col));
+                }
+            }
+        }
+        return positions;
     }
 
     /// Put the current player's mark at `position`, and make it the other player's turn.
