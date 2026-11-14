@@ -136,8 +136,17 @@ impl Board {
         //   2. Put the current player's mark there. `Cell::mark(player)` makes the mark.
         //   3. Remember the move in `self.history`, so `undo` can find it.
         //   4. It is the other player's turn now.
-        todo!("Checkpoint 1: apply_move")
-    }
+        let (row, col) = position;
+        if self.cells[row][col] != Cell::Empty {
+            panic!("illegal move");
+        }
+        self.cells[row][col] = Cell::mark(self.to_move);
+        self.history.push(position);
+        self.to_move = match self.to_move {
+            Player::X => Player::O,
+            Player::O => Player::X,
+        };
+}
 
     /// Take back the last move. Panics if there is nothing to undo.
     pub fn undo(&mut self) {
