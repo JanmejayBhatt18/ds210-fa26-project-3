@@ -176,7 +176,49 @@ impl Board {
         // directions, and skip any direction where the third cell would be off the board.
         // Row and column indexes are `usize`, so be careful with the down-left direction:
         // subtracting from a `usize` that is already 0 panics.
-        todo!("Checkpoint 1: score")
+        pub fn score(&self) -> i32 {
+        let mut score = 0;
+        let n = self.size() as isize;
+
+        let directions = [
+            (0, 1),
+            (1, 0),
+            (1, 1),
+            (1, -1),
+        ];
+
+        for row in 0..n {
+            for col in 0..n {
+                for (step_row, step_col) in directions {
+                    let row2 = row + step_row;
+                    let col2 = col + step_col;
+
+                    let row3 = row + 2 * step_row;
+                    let col3 = col + 2 * step_col;
+
+                    // Check whether all three positions are on the board.
+                    if row2 < 0 || row2 >= n ||
+                    col2 < 0 || col2 >= n ||
+                    row3 < 0 || row3 >= n ||
+                    col3 < 0 || col3 >= n {
+                        continue;
+                    }
+
+                    let first = self.cells[row as usize][col as usize];
+                    let second = self.cells[row2 as usize][col2 as usize];
+                    let third = self.cells[row3 as usize][col3 as usize];
+
+                    if first == second && second == third {
+                        match first {
+                            Cell::X => score += 1,
+                            Cell::O => score -= 1,
+                            _ => {}
+                        }
+                    }
+                }
+            }
+        }
+        score
     }
 
     /// Is the game finished? On a 3x3 board, as soon as someone has three in a row.
