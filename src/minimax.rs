@@ -60,7 +60,36 @@ impl Minimax {
         //      one less depth, and undo it. X keeps the biggest score it sees, O the
         //      smallest. That is the whole algorithm.
         // `board.to_move()` tells you whose turn it is at this point in the search.
-        todo!("Checkpoint 2: search")
+        if board.is_over(){
+            return board.score();
+        }
+        if depth == 0{
+            return ((self.heuristic)(board));
+        }
+        let moves = board.moves();
+        let mut best_score = 0;
+        if board.to_move() == Player::X{
+            best_score = i32::MIN;
+            for position in moves{
+                board.apply_move(position);
+                let score = self.search(board, depth - 1);
+                board.undo()
+                if score > best_score{
+                    best_score = score;
+                }
+            } 
+        } else {
+            best_score = i32::MAX;
+            for position in moves {
+            board.apply_move(position);
+            let score = self.search(board, depth - 1);
+            board.undo();
+            if score < best_score {
+                best_score = score;
+            }
+            }
+        }
+        best_score
     }
 }
 
