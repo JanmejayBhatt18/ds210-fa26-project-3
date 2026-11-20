@@ -103,7 +103,34 @@ impl Agent for Minimax {
         // `board` is borrowed, so clone it first to have one you can apply moves to.
         // Applying a move here is the first level of the search, so call `search` with
         // `self.max_depth - 1`. The constructors make sure `max_depth` is at least 1.
-        todo!("Checkpoint 2: choose_move")
+        let mut board = board.clone();
+        let moves = board.moves();
+        let mut best_move = moves[0];
+        let mut best_score = 0;
+        if board.to_move() == Player::X {
+            best_score = i32::MIN;
+            for position in moves {
+                board.apply_move(position);
+                let score = self.search(&mut board, self.max_depth - 1);
+                board.undo();
+                if score > best_score {
+                    best_score = score;
+                    best_move = position;
+                }
+            }
+        } else {
+            best_score = i32::MAX;
+            for position in moves {
+                board.apply_move(position);
+                let score = self.search(&mut board, self.max_depth - 1);
+                board.undo();
+                if score < best_score {
+                    best_score = score;
+                    best_move = position;
+                }
+            }
+        }
+        best_move
     }
 }
 
