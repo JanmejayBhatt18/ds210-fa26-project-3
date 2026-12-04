@@ -12,7 +12,7 @@ pub type Heuristic = fn(&Board) -> i32;
 
 /// What your agent is called in standings. Change this when you enter the tournament:
 /// letters, digits and underscores only, up to 20 characters.
-pub const AGENT_NAME: &str = "Minimax";
+pub const AGENT_NAME: &str = "Bob";
 
 pub struct Minimax {
     /// How many moves ahead to look. `usize::MAX` means all the way to the end.
@@ -145,5 +145,58 @@ pub fn score_only(board: &Board) -> i32 {
 pub fn my_heuristic(board: &Board) -> i32 {
     // Checkpoint 3. `board.score()` is a reasonable first guess: it says who is ahead.
     // It's also blind to everything that hasn't finished yet. Make it see more.
-    board.score()
+    let mut score = board.score() * 3;
+    let n = board.size();
+
+    let directions = [
+        (0, 1),
+        (1, 0),
+        (1, 1),
+        (1, -1),
+    ];
+
+    for row in 0..n {
+        for col in 0..n {
+            for (step_row, step_col) in directions {
+                let row2 = row as isize + step_row;
+                let col2 = col as isize + step_col;
+                let row3 = row as isize + 2 * step_row;
+                let col3 = col as isize + 2 * step_col;
+
+                if row2 < 0 || row2 >= n as isize ||
+                   col2 < 0 || col2 >= n as isize ||
+                   row3 < 0 || row3 >= n as isize ||
+                   col3 < 0 || col3 >= n as isize {
+                    continue;
+                }
+
+                let first = board.cell(row, col);
+                let second = board.cell(row2 as usize, col2 as usize);
+                let third = board.cell(row3 as usize, col3 as usize);
+
+                let mut x_count = 0;
+                let mut o_count = 0;
+                let mut empty_count = 0;
+
+                for cell in [first, second, third] {
+                    match cell {
+                        Cell::X => x_count += 1,
+                        Cell::O => o_count += 1,
+                        Cell::Empty => empty_count += 1,
+                        Cell::Wall => {}
+                    }
+                }
+
+                if x_count == 2 && empty_count == 1 {
+                    score += 1;
+                }
+
+                if o_count == 2 && empty_count == 1 {
+                    score -= 1;
+                }
+            }
+        }
     }
+
+    score
+}
