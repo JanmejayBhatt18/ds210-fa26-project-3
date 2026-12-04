@@ -99,6 +99,7 @@ In this experiment, the heuristic made the larger difference, although increasin
 
 ### 6. Process
 When I first implemented the recursive search function, I had difficulty getting the algorithm to correctly evaluate moves for both X and O. I had to debug how the best score was selected for each player and make sure that every move was undone before evaluating the next possibility. I worked through these issues in commits dcdf41e and 048cf32, eventually getting the recursive search to work correctly.
+If I had more time I would love to work on a more effiicient function that could have more depth and maybe try out every single probability of board. 
 
 ### AI citation
 I used ChatGPT to better understand the logic behind certain functions, clarify concepts, and check that my implementation addressed the project requirements. However, I wrote the code by myself. 

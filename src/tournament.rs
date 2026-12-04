@@ -80,12 +80,16 @@ pub fn round_robin(agents: &[Box<dyn Agent>], boards: &[Board], time_limit: Dura
             }
         }
     }
-
-    // Sort by points, highest first. Break ties alphabetically by name.
-    standings.sort_by(|a, b| {
-        b.points().cmp(&a.points()).then(a.name.cmp(&b.name))
-    });
-
+    fn compare_standings(a: &Standing, b: &Standing) -> std::cmp::Ordering {
+    if a.points() > b.points() {
+        std::cmp::Ordering::Less
+    } else if a.points() < b.points() {
+        std::cmp::Ordering::Greater
+    } else {
+        a.name.cmp(&b.name)
+    }
+    }
+    standings.sort_by(compare_standings);
     standings
 }
 
