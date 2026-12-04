@@ -12,7 +12,7 @@ pub type Heuristic = fn(&Board) -> i32;
 
 /// What your agent is called in standings. Change this when you enter the tournament:
 /// letters, digits and underscores only, up to 20 characters.
-pub const AGENT_NAME: &str = "Minimax";
+pub const AGENT_NAME: &str = "Bob";
 
 pub struct Minimax {
     /// How many moves ahead to look. `usize::MAX` means all the way to the end.

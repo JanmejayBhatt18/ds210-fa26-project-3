@@ -4,7 +4,8 @@
 
 **GitHub username:** JanmejayBhatt18
 
-**Agent name for the tournament:** _letters, digits and underscores, up to 20 characters. Set `AGENT_NAME` in `src/minimax.rs` to match_
+**Agent name for the tournament:** Bob 
+Set `AGENT_NAME` in `src/minimax.rs` to match_
 
 
 
@@ -66,15 +67,38 @@ Answer the questions from the project handout here, under the headings below. Le
 **Write the answers yourself.** AI can help you understand a question, but the words here have to be yours. The AI citation at the end is required: what you used, for what, and how. If you used none, say so.
 
 ### 1. Clone or undo
+My code uses the undo method. The apply_move() makes the move, which is then evaluated and undo reverts the board back to the original position. Clone would make a copy of the board for each branch, making it more memory and time intensive.
 
 ### 2. One trait, many agents
+With each struct, an agent can implement the Agent trait independently. Adding a classmate's agent would require changing the shared enum and the match function. However, all agent types would be in one place, and selecting between them could be easier.
 
 ### 3. Why `Vec<Box<dyn Agent>>`
+Vec<Agent> would not work since Agent is not a type, while a vector needs a type in it and cannot accept a trait. Since an Agent is a trait it does not have a fixed size. Vec<dyn Agent> would not work because the compiler does not know the size of Agent when it compiles. Vec<Box<dyn Agent>> is fine because Box is a type which can fit in Vec while it also stores each agent on the heap and putting a fixed-size pointer in the vector.
 
 ### 4. How big is the tree
+(Depth, Board)	Slowest X time	Slowest O time
+2,5	                0.001s	        0s
+3,5	                0.015s	        0s
+4,5	                0.230s	        0s
+2,7	                0.005s	        0s
+3,7	                0.151s	        0s
+4,7                	6.62s	        0s
+The number of leaves grows approximately as O(n^(2d)). Since my heuristic examines the board in a fixed number of directions, each evaluation takes O(n^2). The 7×7 depth-4 result (6.62 seconds for X) demonstrates how quickly the search becomes expensive. Also while the display shows 0s, it means that it was not instantaneous but the time was below the displayed precision.
 
 ### 5. Your heuristic
+My heuristic rewards completed runs, since it multiplies the board score by 3, open sequences containing two X marks and one empty cell, by adding 1, and open sequences containing two O marks and one empty cell, by subtracting 1. This is because an unfinished sequence of two marks has the potential to become a scoring run of three, so the agent should consider it before it is completed.
+
+Agent	Points	Wins	Draws	Losses
+BOB / heuristic (depth 4)	137	45	2	1
+BOB / heuristic (depth 2)	100	31	7	10
+Score only (depth 4)	57	15	12	21
+Score only (depth 2)	42	11	9	28
+Greedy	7	1	4	43
+
+In this experiment, the heuristic made the larger difference, although increasing search depth helped too. One interesting observation is how much better the heuristic performed even at depth 2 than score-only did at depth 4.
 
 ### 6. Process
+When I first implemented the recursive search function, I had difficulty getting the algorithm to correctly evaluate moves for both X and O. I had to debug how the best score was selected for each player and make sure that every move was undone before evaluating the next possibility. I worked through these issues in commits dcdf41e and 048cf32, eventually getting the recursive search to work correctly.
 
 ### AI citation
+I used ChatGPT to better understand the logic behind certain functions, clarify concepts, and check that my implementation addressed the project requirements. However, I wrote the code by myself. 
